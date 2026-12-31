@@ -1,0 +1,10 @@
+\begin{latin}
+\begin{center}\textbf{Abstract}\end{center}
+\baselineskip=.8\baselineskip
+\noindent
+Selecting a fixed number of features requires balancing relevance to the response against redundancy among predictors. This study investigates how accurately solving that optimization problem affects predictive performance. We estimate relevance and redundancy by normalized mutual information and formulate selection as a binary quadratic problem. Redistributing the relevance term between linear and diagonal components yields a family of spherical relaxations. We show that the relaxed optimal value is convex in the diagonal fraction. A scalar secular equation provides an upper bound, and single-feature exchanges refine the discrete solution.
+
+On 200 small instances, rounding the diagonal formulation recovered 73 optima. Local exchanges raised this count to 185. On 500 fresh instances, two four-start strategies, one including spectral solutions and the other combining simple and random starts, each recovered 496 optima. We compared 17 methods across 22 classification datasets. With approximately one fifth of the features and a linear support vector machine, linear relevance followed by exchanges achieved a mean macro F1 of 0.674, compared with 0.669 for greedy minimum redundancy selection. This difference was not statistically significant after Holm adjustment. The all-feature baseline achieved 0.740. These findings motivate choosing the feature budget with explicit regard to acquisition cost and acceptable predictive loss alongside optimization quality.
+
+\bigskip\noindent\textbf{Keywords}\quad Feature selection, quadratic optimization, spherical relaxation, eigenvalue, local search, stability
+\end{latin}
