@@ -1,0 +1,30 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EigenFS · مقایسهٔ روش‌ها</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#19364b;font:16px/1.8 Tahoma,Arial,sans-serif}
+main{max-width:1050px;margin:auto;padding:30px 4%}header{border-bottom:2px solid #19364b;display:flex;justify-content:space-between;align-items:center}h1{font-size:clamp(22px,4vw,36px);line-height:1.5}b{color:#087871}small{color:#536777}label{display:grid;gap:4px;font-size:14px}
+nav,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:22px 0}select{border:1px solid #a6b4bb;border-radius:6px;background:white;padding:10px;color:#153249;font-size:15px;direction:ltr}
+article{background:white;border-top:3px solid #0b8178;padding:14px}strong{display:block;font:600 26px/1.6 monospace;direction:ltr;text-align:right}
+table{width:100%;border-collapse:collapse;direction:ltr;font:14px/1.65 monospace}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #d6e0df}td:first-child,th:first-child{text-align:left}tr:hover{background:white}td:last-child{width:38%;background:linear-gradient(90deg,transparent 49.8%,#85969a 50%,transparent 50.2%)}i{height:11px;display:block}footer{margin-top:25px;font-size:14px}.scroll{overflow:auto}button{border:0;border-radius:5px;background:#173950;color:white;padding:10px;cursor:pointer}
+</style><main><header><b dir="ltr">EigenFS / 01</b><small>۲۲ مجموعه داده · میانگین ۱۰ آزمون</small></header>
+<h1>کاهش تعداد ویژگی‌ها کجا به پیش‌بینی کمک کرد؟</h1>
+<p>دو روش را انتخاب کن. هر سطر میانگین یک مجموعه‌داده است. میلهٔ سبز یعنی روش اول امتیاز بالاتری دارد. اعداد بر حسب درصد و اختلاف‌ها بر حسب واحد درصد هستند.</p>
+<nav><label>مدل<select id="model"><option>SVM</option><option>Tree</option></select></label>
+<label>معیار<select id="metric"><option value="macro_f1">Macro F1</option><option value="balanced">Balanced accuracy</option><option value="accuracy">Accuracy</option><option value="jaccard">Jaccard</option></select></label>
+<label>روش اول<select id="one"></select></label><label>روش دوم<select id="two"></select></label></nav>
+<section id="cards"></section><div class="scroll"><table><thead><tr><th>Dataset</th><th>k₁/k₂</th><th>A</th><th>B</th><th>Δ</th><th>← B &nbsp; | &nbsp; A →</th></tr></thead><tbody id="body"></tbody></table></div>
+<footer><button id="csv">دریافت جدول CSV</button><p>بودجهٔ انتخاب برابر با سقف ۲۰٪ است. روش All تمام ستون‌ها را نگه می‌دارد. جاکارد میزان اشتراک مجموعه‌های منتخب را می‌سنجد و برای All همواره یک است. اختلاف میانگین به‌تنهایی گواه برتری آماری نیست. دو نمایش رقمی و دو مجموعهٔ Musk مستقل نیستند.</p></footer></main>
+<script>
+const data=DATA_HERE, get=id=>document.getElementById(id), pct=x=>(100*x).toFixed(2);
+for(const id of ['one','two']) for(const m of [...new Set(data.map(d=>d.method))].sort())get(id).add(new Option(m,m))
+get('one').value='LinearSwap';get('two').value='All'
+function render(){
+ const a=get('one').value,b=get('two').value,x=get('metric').value,D=data.filter(d=>d.model===get('model').value);
+ const r=D.filter(d=>d.method===a).map(d=>{const f=D.find(e=>e.dataset===d.dataset&&e.method===b);return [d.dataset,d.k,f.k,d[x],f[x],d[x]-f[x]]}).sort((u,v)=>v[5]-u[5]);
+ const mean=i=>pct(r.reduce((s,v)=>s+v[i],0)/r.length),max=Math.max(.001,...r.map(v=>Math.abs(v[5])));
+ get('cards').innerHTML=[[a,mean(3)+'%'],[b,mean(4)+'%'],['اختلاف میانگین',mean(5)],['برد روش اول',r.filter(d=>d[5]>0).length+' / 22']].map(([l,v])=>'<article>'+l+'<strong>'+v+'</strong></article>').join('');
+ get('body').innerHTML=r.map(([n,k,h,u,v,d])=>'<tr><td>'+n+'</td><td>'+k+'/'+h+'</td><td>'+pct(u)+'</td><td>'+pct(v)+'</td><td>'+pct(d)+'</td><td><i style="width:'+Math.abs(49*d/max)+'%;margin-left:'+(50+Math.min(0,49*d/max))+'%;background:'+(d>0?'#00877d':'#bd5448')+'"></i></td></tr>').join('');
+ get('csv').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([['dataset,k1,k2,'+a+','+b+',delta',...r.map(v=>v.join(','))].join('\n')]));link.download=get('model').value+'-'+x+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=render);render()
+</script></html>
