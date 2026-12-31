@@ -24,3 +24,10 @@
 \newcommand{\macroF}{\ensuremath{F_{1,\mathrm{macro}}}}
 \setlength{\intextsep}{9pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\makeatletter
+\AtBeginDocument{%
+ \let\originalfootmark\@makefnmark
+ \renewcommand{\@makefnmark}{{\let\faFN\@thefnmark\def\@thefnmark{\rl{\faFN}}\originalfootmark}}%
+ \renewcommand{\@biblabel}[1]{[\rl{#1}]}%
+}
+\makeatother
