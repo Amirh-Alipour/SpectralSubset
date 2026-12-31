@@ -5,7 +5,7 @@
 
 Does a tighter optimization bound lead to better predictions? This numerical linear algebra study tests that question with 700 exactly enumerated problems and 7,480 classification evaluations.
 
-[Persian research report](thesis/thesis.pdf) · [Interactive comparison](results/explorer.html) · [Start here](notebooks/01_selection.ipynb) · [Methods and data](docs/protocol.md)
+[Release v0.1.0](https://github.com/Amirh-Alipour/SpectralSubset/releases/tag/v0.1.0) · [Persian research report](thesis/thesis.pdf) · [Interactive comparison](results/explorer.html) · [Start here](notebooks/01_selection.ipynb) · [Methods and data](docs/protocol.md)
 
 The accompanying Python package, `eigenfs`, selects exactly *k* original columns of a dense classification dataset. It pairs a spherical relaxation with one-for-one exchanges. The accompanying experiments separate optimization error, rounding loss and predictive performance.
 
@@ -72,3 +72,7 @@ The selector expects finite numeric data. Fit encoders, imputers and the selecto
 The [source](src/eigenfs) includes dense solvers plus a separate squared-correlation operator. The operator demonstration at 20,000 dimensions is a matrix-vector product only. The default dense mutual-information selector should not be used at this scale.
 
 This draft has no public redistribution license for the original work yet. Third-party fonts and datasets retain their own terms. Review [citation metadata](CITATION.cff) before publication.
+
+## Research topics
+
+[Feature selection](https://github.com/topics/feature-selection) · [Numerical linear algebra](https://github.com/topics/numerical-linear-algebra) · [Quadratic optimization](https://github.com/topics/quadratic-optimization) · [Spectral methods](https://github.com/topics/spectral-methods) · [Mutual information](https://github.com/topics/mutual-information) · [Scikit-learn](https://github.com/topics/scikit-learn) · [Reproducible research](https://github.com/topics/reproducible-research)
