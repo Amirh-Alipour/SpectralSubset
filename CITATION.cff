@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Cite this research software and the Benkessirat and Benblidia article separately."
-title: "EigenFS — Fixed-budget feature selection via constrained quadratic optimization"
+title: "SpectralSubset — Spectral Relaxations for Fixed-Cardinality Feature Selection"
 version: 0.1.0
 type: software
+repository-code: "https://github.com/Amirh-Alipour/SpectralSubset"
 authors:
   - family-names: "Alipour Moghaddam"
     given-names: "Amirhossein"

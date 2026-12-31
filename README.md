@@ -1,9 +1,13 @@
-# EigenFS
-**How much does a better quadratic objective buy in classification?**
+# SpectralSubset
+### Spectral Relaxations for Fixed-Cardinality Feature Selection
+
+[![Numerical checks](https://github.com/Amirh-Alipour/SpectralSubset/actions/workflows/tests.yml/badge.svg)](https://github.com/Amirh-Alipour/SpectralSubset/actions/workflows/tests.yml)
+
+Does a tighter optimization bound lead to better predictions? This numerical linear algebra study tests that question with 700 exactly enumerated problems and 7,480 classification evaluations.
 
 [Persian research report](thesis/thesis.pdf) · [Interactive comparison](results/explorer.html) · [Start here](notebooks/01_selection.ipynb) · [Methods and data](docs/protocol.md)
 
-EigenFS selects exactly *k* original columns of a dense classification dataset. It pairs a spherical relaxation with one-for-one exchanges. The accompanying experiments separate optimization error, rounding loss and predictive performance.
+The accompanying Python package, `eigenfs`, selects exactly *k* original columns of a dense classification dataset. It pairs a spherical relaxation with one-for-one exchanges. The accompanying experiments separate optimization error, rounding loss and predictive performance.
 
 This is an independent implementation based on Amirhossein Alipour Moghaddam's numerical linear algebra course report, motivated by [Benkessirat & Benblidia (2022)](https://doi.org/10.1016/j.jksuci.2021.06.017). Full-text verification of the article is pending. The definitions, experiments and numerical outputs here are specific to this repository. The AI-assisted research draft is for author review.
 
