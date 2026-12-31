@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite this research software and the Benkessirat and Benblidia article separately."
+title: "EigenFS — Fixed-budget feature selection via constrained quadratic optimization"
+version: 0.1.0
+type: software
+authors:
+  - family-names: "Alipour Moghaddam"
+    given-names: "Amirhossein"
+references:
+  - type: article
+    title: "A novel feature selection approach based on constrained eigenvalues optimization"
+    doi: "10.1016/j.jksuci.2021.06.017"
+    authors:
+      - family-names: Benkessirat
+        given-names: Amina
+      - family-names: Benblidia
+        given-names: Nadjia
+    journal: "Journal of King Saud University - Computer and Information Sciences"
+    year: 2022
